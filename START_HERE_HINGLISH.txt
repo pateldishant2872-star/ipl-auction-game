@@ -1,0 +1,14 @@
+IPL AUCTION ARENA – READY BUILD (BEFORE ONLINE SERVER DEPLOYMENT)
+
+Is version mein aapki uploaded ALL PLAYERS LIST ZIP ke exact 280 player entries hain:
+Round 1 / List A: 70 players – Base price ₹2 Crore
+Round 2 / List B: 70 players – Base price ₹1 Crore
+Round 3 / List C: 70 players – Base price ₹50 Lakh
+Round 4 / List D: 70 players – Base price ₹30 Lakh
+
+Ek hi auction hoga. A ke sabhi players ke baad B, phir C, phir D. Unsold/Skip players fifth round mein dobara nahi aayenge. D round ke baad auction complete hoga.
+
+Abhi test karne ke liye Windows par START_GAME.bat double-click karein. Browser mein http://localhost:3000 open hoga.
+Single Device ya Play vs AI mode select karein. Online Multiplayer ka public link banane ke liye hosting/server deployment next step hai; abhi koi public game URL nahi bana hai.
+
+Agar pehle purana version open kiya tha, browser mein Ctrl+Shift+R karein ya service worker/site data clear karke reload karein.

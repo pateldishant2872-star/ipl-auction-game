@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07152b">
+  <meta name="description" content="A responsive IPL-style cricket auction game. Play locally or host a real-time auction room.">
+  <title>IPL Auction Arena · 4 Rounds</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#061225;--bg2:#0a1a32;--panel:#0d203a;--panel2:#102744;--line:#203957;--gold:#f0bb55;--gold2:#d79732;--text:#f4f7fb;--muted:#9aacc1;--green:#2ec58a;--red:#f06b70;--blue:#62b5ff;--radius:18px;--shadow:0 18px 48px rgba(0,0,0,.24)}
+    *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(25,102,153,.2),transparent 62%),linear-gradient(180deg,#07162b 0%,#061225 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{width:min(1440px,100%);margin:0 auto;padding:22px 26px 46px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ffd77e,#c88727);display:grid;place-items:center;color:#17233a;font-size:22px;font-weight:950;box-shadow:0 8px 24px #d99e3f35}.brand-name{font-weight:900;letter-spacing:.07em;font-size:15px}.brand-sub{color:var(--muted);font-size:11px;letter-spacing:.17em;margin-top:3px}.top-right{display:flex;align-items:center;gap:10px}.live-pill,.mode-pill,.room-pill{border:1px solid var(--line);background:#0b1e36;color:#c8d6e5;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:750}.live-pill{color:#a7f2ce;border-color:#1c694e;background:#0c2a25}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35d18f;margin-right:7px;box-shadow:0 0 0 4px #35d18f20}.hero{border:1px solid #26415f;border-radius:26px;background:linear-gradient(115deg,rgba(20,52,82,.96),rgba(9,26,48,.97));padding:30px 32px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #f0bb5520;border-radius:50%;right:-90px;top:-170px;box-shadow:0 0 0 36px #f0bb5508,0 0 0 72px #f0bb5505}.eyebrow{font-size:11px;color:var(--gold);font-weight:850;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.04;margin:10px 0 9px;letter-spacing:-.04em}.hero p{max-width:670px;color:#b5c5d7;margin:0;line-height:1.6;font-size:14px}.hero-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}.hero-stat strong{font-size:21px;display:block}.hero-stat span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.panel{background:linear-gradient(180deg,rgba(15,36,62,.96),rgba(10,27,49,.98));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.panel-pad{padding:20px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}.section-head h2,.section-head h3{font-size:15px;margin:0;letter-spacing:.01em}.section-head p{margin:4px 0 0;font-size:12px;color:var(--muted)}.tag{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;border:1px solid #39506c;color:#b8cadb;padding:6px 9px;border-radius:99px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:11px;font-weight:750;color:#aebfd1;letter-spacing:.06em;text-transform:uppercase}.field input,.field select,.field textarea,.input{width:100%;background:#07182e;border:1px solid #2a4360;border-radius:11px;color:var(--text);padding:11px 12px;outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f0bb551b}.field textarea{min-height:100px;resize:vertical}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted);line-height:1.5}.grid{display:grid;gap:14px}.setup-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:18px;align-items:start}.stack{display:grid;gap:16px}.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode-option{border:1px solid #2a4360;border-radius:14px;padding:14px;background:#091b32;display:flex;gap:11px;align-items:flex-start;cursor:pointer;transition:.18s}.mode-option.active{border-color:var(--gold);background:linear-gradient(140deg,#2b2b30,#10243d);box-shadow:0 0 0 2px #f0bb5510}.mode-icon{width:34px;height:34px;border-radius:10px;background:#183654;display:grid;place-items:center;font-size:17px;flex:none}.mode-option strong{font-size:13px;display:block;margin:1px 0 4px}.mode-option span{font-size:11px;color:var(--muted);line-height:1.4}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.teams-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.team-edit{display:flex;align-items:center;gap:9px;background:#091a30;border:1px solid #213a57;border-radius:12px;padding:9px}.team-color{width:12px;height:32px;border-radius:8px;flex:none}.team-edit input{background:transparent;border:0;color:#fff;min-width:0;width:100%;outline:none;padding:6px 2px;font-size:12px}.team-edit input.short{max-width:52px;color:#99afc5;font-weight:850;text-transform:uppercase}.team-remove{border:0;background:transparent;color:#758aa3;font-size:17px;padding:2px 5px}.btn{border:1px solid transparent;border-radius:11px;padding:11px 15px;font-size:12px;font-weight:850;letter-spacing:.02em;transition:transform .15s,filter .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.btn-gold{background:linear-gradient(135deg,#ffd77e,#d99a39);color:#1d2635;box-shadow:0 8px 20px #d99a3922}.btn-dark{background:#142b47;color:#d7e3ef;border-color:#2b4868}.btn-green{background:#12583f;color:#c9ffdf;border-color:#237b59}.btn-red{background:#582d36;color:#ffd7d9;border-color:#86414a}.btn-ghost{background:transparent;color:#b8c7d7;border-color:#314963}.btn-small{padding:8px 10px;font-size:11px}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.online-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.online-create-action{grid-column:1/-1}.online-create-action .btn{font-size:14px;min-height:48px}.player-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.player-list{display:grid;gap:7px;max-height:350px;overflow:auto;padding-right:3px}.player-row{display:grid;grid-template-columns:minmax(0,1.5fr) .9fr .6fr 28px;align-items:center;gap:8px;background:#091a30;border:1px solid #1c3551;padding:9px 10px;border-radius:10px;font-size:11px}.player-row strong{font-size:12px}.player-row span{color:var(--muted)}.remove-player{border:0;background:transparent;color:#849ab1;font-size:16px}.add-player-grid{display:grid;grid-template-columns:1.4fr .9fr .9fr .7fr auto;gap:8px;align-items:end}.notice{background:#182d43;border:1px solid #36516e;color:#bbcee1;padding:10px 12px;border-radius:11px;font-size:11px;line-height:1.5}.notice strong{color:var(--gold)}.auction-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.auction-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);gap:16px;align-items:start}.player-stage{position:relative;overflow:hidden;min-height:420px;background:radial-gradient(450px 260px at 75% 20%,#27547b65,transparent 72%),linear-gradient(145deg,#102f50,#091a30 72%);border:1px solid #2b4d6b;border-radius:22px;padding:23px}.player-stage:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid #f0bb5525;right:-70px;top:20px;box-shadow:0 0 0 26px #f0bb5509,0 0 0 52px #f0bb5505}.stage-kicker{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:900;text-transform:uppercase}.player-name{font-size:clamp(30px,4vw,46px);font-weight:950;letter-spacing:-.045em;line-height:1.02;margin:15px 0 8px;max-width:75%;position:relative}.player-meta{display:flex;gap:8px;flex-wrap:wrap;position:relative}.chip{border:1px solid #37536f;color:#c5d4e3;background:#0b2039;padding:6px 9px;border-radius:99px;font-size:10px;font-weight:800}.price-board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:38px;max-width:560px}.price-box{background:#07182dbe;border:1px solid #2d4b68;border-radius:14px;padding:13px 15px}.price-box span{display:block;color:#91a9c1;text-transform:uppercase;font-size:9px;letter-spacing:.14em;font-weight:850}.price-box strong{display:block;font-size:25px;margin-top:5px}.leader-box{display:flex;align-items:center;gap:9px;margin-top:13px;position:relative;background:#0a1c32d9;border:1px solid #2d4a68;border-radius:12px;padding:11px 13px;max-width:560px}.leader-swatch{width:9px;height:30px;border-radius:9px;background:var(--gold)}.leader-box span{display:block;font-size:9px;color:#8fa5bb;text-transform:uppercase;letter-spacing:.12em}.leader-box strong{font-size:13px}.empty-stage{height:100%;min-height:360px;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:12px;position:relative}.empty-ball{height:68px;width:68px;border-radius:50%;border:1px solid #395673;background:radial-gradient(circle at 35% 30%,#315b80,#0a1c32 68%);display:grid;place-items:center;font-size:27px}.empty-stage h2{margin:0;font-size:22px}.empty-stage p{margin:0;color:var(--muted);max-width:310px;font-size:12px;line-height:1.6}.bid-controls{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.bid-controls .field{max-width:270px}.bid-btn{min-width:160px;min-height:42px}.host-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.side-stack{display:grid;gap:14px}.side-panel{padding:17px}.side-panel h3{font-size:13px;margin:0}.team-cards{display:grid;gap:8px;max-height:320px;overflow:auto}.team-card{background:#091a30;border:1px solid #213953;border-radius:12px;padding:10px;display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:10px;align-items:start}.team-bar{width:8px;border-radius:7px;min-height:44px}.team-card strong{font-size:12px;display:block}.team-card small{font-size:10px;color:var(--muted)}.team-metrics{text-align:right}.team-metrics b{font-size:13px;display:block;color:#f3cb7f}.team-metrics small{font-size:9px;color:var(--muted)}.squad-list{margin-top:7px;display:flex;gap:4px;flex-wrap:wrap}.player-mini{font-size:9px;color:#b8c8d8;background:#152d48;border-radius:5px;padding:4px 6px}.history-list{display:grid;gap:7px;max-height:240px;overflow:auto}.history-item{display:grid;grid-template-columns:6px 1fr auto;gap:8px;align-items:center;font-size:10px;background:#091a30;padding:8px;border-radius:9px}.history-mark{height:26px;border-radius:5px;background:#60758d}.history-item strong{font-size:11px;display:block}.history-item span{color:var(--muted)}.history-item b{font-size:11px;color:#f2cf87}.status-row{display:flex;gap:7px;flex-wrap:wrap}.status-count{padding:7px 9px;background:#0a1b31;border:1px solid #203a57;border-radius:9px;font-size:10px;color:#afc1d3}.status-count b{color:white;margin-left:4px}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:400px}.data-table th{text-align:left;font-size:9px;color:#8198b1;text-transform:uppercase;letter-spacing:.13em;padding:9px;border-bottom:1px solid #263e58}.data-table td{font-size:11px;padding:10px 9px;border-bottom:1px solid #1b314a;color:#cad6e3}.status{font-size:9px;font-weight:900;letter-spacing:.1em;border-radius:99px;padding:5px 7px}.status-sold{background:#143f32;color:#9cf0c6}.status-unsold{background:#492a33;color:#ffb9bf}.status-skipped{background:#293c53;color:#c0d5e9}.footer{margin-top:24px;text-align:center;color:#6f839b;font-size:10px}.modal-backdrop{position:fixed;inset:0;background:#020915d9;z-index:20;display:grid;place-items:center;padding:18px}.modal{width:min(430px,100%);background:#10243d;border:1px solid #35516f;border-radius:18px;padding:22px;box-shadow:var(--shadow)}.modal h2{font-size:19px;margin:0 0 8px}.modal p{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;z-index:40;bottom:20px;left:50%;transform:translateX(-50%);background:#eff6ff;color:#10243d;border-radius:12px;padding:11px 15px;font-size:12px;font-weight:800;box-shadow:var(--shadow);max-width:calc(100vw - 30px);text-align:center}.room-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;background:#102b45;border:1px solid #315371;border-radius:12px;margin-bottom:14px;font-size:11px}.room-banner strong{color:var(--gold);letter-spacing:.1em;font-size:14px}.participant-list{display:flex;gap:5px;flex-wrap:wrap}.participant-chip{font-size:9px;background:#1b3958;border:1px solid #345674;color:#c5d6e5;padding:5px 7px;border-radius:99px}.mobile-bottom{display:none}
+    @media(max-width:980px){.setup-layout,.auction-main{grid-template-columns:minmax(0,1fr)}.auction-main>*{min-width:0}.auction-main .side-stack{grid-template-columns:1fr 1fr}.player-stage{min-height:390px}}
+    @media(max-width:650px){.wrap{padding:14px 12px 34px}.auction-main,.auction-main>*{min-width:0;width:100%}.stack>*{min-width:0;max-width:100%}.auction-main .side-stack{min-width:0}.player-stage{min-width:0}.player-name{overflow-wrap:anywhere}.price-board{min-width:0}.bid-controls>*{min-width:0}.topbar{margin-bottom:14px}.brand-mark{width:39px;height:39px}.brand-name{font-size:12px}.brand-sub{font-size:9px}.top-right .mode-pill{display:none}.hero{padding:22px 18px;border-radius:19px}.hero-stats{gap:17px}.hero-stat strong{font-size:18px}.panel-pad{padding:15px}.mode-options{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}.teams-grid{grid-template-columns:1fr}.online-fields{grid-template-columns:1fr}.add-player-grid{grid-template-columns:1fr 1fr}.add-player-grid .field:first-child{grid-column:1/-1}.player-row{grid-template-columns:minmax(0,1.3fr) .8fr .55fr 22px;gap:5px;padding:8px}.player-stage{padding:19px;min-height:390px}.player-name{max-width:100%;font-size:34px}.price-board{margin-top:28px}.price-box strong{font-size:21px}.bid-controls{grid-template-columns:1fr}.bid-controls .field{max-width:none}.bid-btn{width:100%}.host-actions .btn{flex:1}.auction-top{align-items:flex-start}.auction-main .side-stack{grid-template-columns:1fr}.room-banner{font-size:10px}.top-right .live-pill{font-size:10px;padding:8px 10px}.section-head{align-items:flex-start}.footer{font-size:9px}}
+  
+    .round-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+    .round-summary-card{border:1px solid #29445f;background:#0a1b31;border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+    .round-summary-card strong{font-size:12px;color:#f4d18e}
+    .round-summary-card span{font-size:10px;color:var(--muted)}
+    .round-summary-card b{font-size:11px;color:#fff;text-align:right}
+    .round-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 16px}
+    .round-step{background:#0a1a30;border:1px solid #29435e;border-radius:13px;padding:11px;min-width:0}
+    .round-step.active{border-color:var(--gold);box-shadow:0 0 0 1px #f0bb5520}
+    .round-step.done{border-color:#237b59;background:#0b2925}
+    .round-step small{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted);font-weight:850}
+    .round-step strong{display:block;font-size:15px;margin:4px 0;color:#f4d18e}
+    .round-step span{display:block;font-size:10px;color:var(--muted)}
+    .round-step b{display:block;font-size:10px;margin-top:5px;color:#e8eff7}
+    @media(max-width:680px){.round-progress{grid-template-columns:repeat(2,minmax(0,1fr))}.round-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">🏏</div><div><div class="brand-name">IPL AUCTION ARENA</div><div class="brand-sub">BUILD YOUR CHAMPION SQUAD</div></div></div>
+      <div class="top-right"><span class="mode-pill" id="topMode">AUCTION SETUP</span><span class="live-pill"><i class="live-dot"></i><span id="connectionLabel">READY TO PLAY</span></span></div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="eyebrow">THE BIGGEST BIDDING NIGHT</div>
+      <h1>Build your team.<br><span style="color:var(--gold)">Own the auction.</span></h1>
+      <p>Create your own cricket auction, compete for players, manage every rupee of your purse and build a winning squad. Play together on one screen or connect team owners across devices.</p>
+      <div class="hero-stats"><div class="hero-stat"><strong>2–16</strong><span>Custom teams</span></div><div class="hero-stat"><strong>Live</strong><span>Bid updates</span></div><div class="hero-stat"><strong>Any screen</strong><span>Responsive play</span></div></div>
+    </section>
+
+    <main id="setupScreen" class="setup-layout">
+      <div class="stack">
+        <section class="panel panel-pad">
+          <div class="section-head"><div><h2>01 / Choose your game mode</h2><p>Switch between local and online auction anytime before starting.</p></div><span class="tag">GAME MODE</span></div>
+          <div class="mode-options">
+            <div class="mode-option active" id="localModeCard" role="button" tabindex="0"><div class="mode-icon">🖥️</div><div><strong>Single Device</strong><span>Everyone bids from one phone, tablet or computer.</span></div></div>
+            <div class="mode-option" id="onlineModeCard" role="button" tabindex="0"><div class="mode-icon">🌐</div><div><strong>Online Multiplayer</strong><span>Host a room and let team owners join from their own devices.</span></div></div>
+            <div class="mode-option" id="aiModeCard" role="button" tabindex="0"><div class="mode-icon">🤖</div><div><strong>Play vs AI</strong><span>You control one team; AI controls all other teams.</span></div></div>
+          </div>
+          <div class="online-fields hidden" id="aiFields"><div class="field"><label for="humanTeam">Your team</label><select id="humanTeam"></select></div><div class="notice">You control one team. All other teams are AI opponents.</div></div>
+          <div class="online-fields hidden" id="onlineFields">
+            <div class="field"><label for="displayName">Your name</label><input id="displayName" maxlength="28" value="Auctioneer" placeholder="e.g. Dishant"></div>
+            <div class="field"><label for="roomCode">Room code <span class="muted" style="text-transform:none;letter-spacing:0">(leave empty to create)</span></label><input id="roomCode" maxlength="8" placeholder="Enter code to join a room"></div>
+            <div class="field hidden" id="joinTeamField"><label for="joinTeam">Choose your team</label><select id="joinTeam"></select></div>
+            <div class="notice" style="grid-column:1/-1"><strong>Create a new room:</strong> Keep Room Code empty and press the button below. <strong>Join a room:</strong> Enter your friend's code, press Find Room, choose a team, then press Join Room.</div>
+            <div class="online-create-action"><button class="btn btn-gold" style="width:100%;padding:14px" id="onlineActionBtn">Create Room →</button></div>
+            <div class="tiny" id="onlineServerHint" style="grid-column:1/-1">Online play needs the game server running. Start it using START_GAME.bat, then open http://localhost:3000.</div>
+          </div>
+        </section>
+
+        <section class="panel panel-pad">
+          <div class="section-head"><div><h2>02 / Auction settings</h2><p>Choose the budget and squad rules for your custom league.</p></div><span class="tag">RULES</span></div>
+          <div class="form-grid">
+            <div class="field"><label for="startingPurse">Starting purse (Cr)</label><input id="startingPurse" type="number" min="1" step="1" value="100"></div>
+            <div class="field"><label for="increment">Bid increase (Cr)</label><select id="increment"><option value="0.25">₹0.25 Cr</option><option value="0.5">₹0.50 Cr</option><option value="1">₹1 Cr</option><option value="2">₹2 Cr</option></select></div>
+            <div class="field"><label for="squadLimit">Squad size limit</label><input id="squadLimit" type="number" min="1" max="40" value="25"></div>
+          </div>
+          <div class="form-grid" style="margin-top:12px;grid-template-columns:1fr 1fr">
+            <div class="field"><label for="overseasLimit">Overseas limit</label><input id="overseasLimit" type="number" min="0" max="20" value="8"></div>
+            <div class="field"><label for="teamCount">Teams in auction</label><div class="notice" id="teamCountLabel">10 customisable teams</div></div>
+          </div>
+        </section>
+
+        <section class="panel panel-pad">
+          <div class="section-head"><div><h2>03 / Customize your teams</h2><p>Rename teams, edit short names or create your own league.</p></div><div class="player-tools"><button class="btn btn-dark btn-small" id="resetTeamsBtn">Reset defaults</button><button class="btn btn-ghost btn-small" id="addTeamBtn">+ Add team</button></div></div>
+          <div class="teams-grid" id="teamsEditor"></div>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <section class="panel panel-pad">
+          <div class="section-head"><div><h2>04 / Player pool</h2><p><span id="playerCount">280</span> players ready for auction.</p></div><span class="tag">280 PLAYERS · A–D</span></div>
+          <div class="notice" style="margin-bottom:13px"><strong>One auction · Four rounds · 280 players.</strong> Every player from your uploaded ZIP appears in their original list order. After Round 4, the auction ends—there is no fifth round.</div>
+          <div class="round-summary-grid" id="roundSummaryGrid"></div>
+          <div class="add-player-grid" style="margin-bottom:13px">
+            <div class="field"><label for="newPlayerName">Player name</label><input id="newPlayerName" placeholder="Player name"></div>
+            <div class="field"><label for="newPlayerRole">Role</label><select id="newPlayerRole"><option>Batter</option><option>Bowler</option><option>All-rounder</option><option>Wicketkeeper</option></select></div>
+            <div class="field"><label for="newPlayerCountry">Country</label><input id="newPlayerCountry" value="India"></div>
+            <div class="field"><label for="newPlayerPrice">Base Cr</label><input id="newPlayerPrice" type="number" min="0.05" step="0.05" value="0.5"></div>
+            <button class="btn btn-gold" id="addPlayerBtn">Add</button>
+          </div>
+          <div class="player-list" id="setupPlayerList"></div>
+          <div class="btn-row" style="margin-top:13px"><button class="btn btn-ghost btn-small" id="restorePlayersBtn">Restore uploaded 280 players</button><button class="btn btn-dark btn-small" id="clearPlayersBtn">Clear all</button></div>
+        </section>
+        <section class="panel panel-pad">
+          <div class="section-head"><div><h2>Ready to launch?</h2><p>Settings are editable before the auction starts.</p></div><span class="tag">LET'S PLAY</span></div>
+          <div id="startLocalBox"><button class="btn btn-gold" style="width:100%;padding:14px" id="startLocalBtn">Start Single-Device Auction →</button></div>
+          <div id="startOnlineBox" class="hidden"><p class="tiny">Online room setup is shown under the game mode selector.</p></div>
+          <p class="tiny" style="margin:12px 0 0">Your uploaded 280-player pool is preloaded: 70 players in each of the four auction rounds.</p>
+        </section>
+      </aside>
+    </main>
+
+    <main id="auctionScreen" class="hidden">
+      <div class="room-banner hidden" id="roomBanner"><div>ROOM CODE &nbsp; <strong id="roomCodeDisplay">—</strong><div class="tiny" id="roomRoleLabel">Share this code with team owners.</div></div><div class="participant-list" id="participantList"></div></div>
+      <div class="auction-top"><div><div class="eyebrow">LIVE AUCTION FLOOR</div><h2 style="font-size:24px;margin:5px 0 0">The bidding table</h2></div><div class="btn-row"><button class="btn btn-dark btn-small" id="backToSetupBtn">← Setup</button><button class="btn btn-ghost btn-small" id="resetAuctionBtn">Reset auction</button></div></div>
+      <div class="status-row" style="margin-bottom:14px" id="auctionCounters"></div>
+      <div class="round-progress" id="roundProgress"></div>
+      <div class="auction-main">
+        <div class="stack">
+          <section class="player-stage" id="playerStage">
+            <div class="empty-stage"><div class="empty-ball">🏏</div><h2>Welcome to the auction</h2><p>Call the first player when every team is ready. The highest bid wins the player.</p></div>
+          </section>
+          <section class="panel panel-pad">
+            <div class="section-head"><div><h3>Bid console</h3><p id="bidConsoleHelp">Select a team and place your opening bid.</p></div><span class="tag" id="roundTag">ROUND 1</span></div>
+            <div class="bid-controls" id="localBidControls">
+              <div class="field"><label for="localBidTeam">Bidding team</label><select id="localBidTeam"></select></div>
+              <button class="btn btn-gold bid-btn" id="placeLocalBidBtn">Place bid</button>
+            </div>
+            <div class="bid-controls hidden" id="onlineBidControls"><div class="notice" id="onlineSeatNotice">Join a team seat to bid.</div><button class="btn btn-gold bid-btn" id="placeOnlineBidBtn">Bid for my team</button></div>
+            <div class="host-actions" id="hostActions"><button class="btn btn-dark" id="nextPlayerBtn">Next player →</button><button class="btn btn-green" id="soldBtn">✓ Sold</button><button class="btn btn-red" id="unsoldBtn">Unsold</button><button class="btn btn-ghost" id="skipBtn">Skip player</button></div>
+            <div class="tiny" style="margin-top:10px">Sold deducts the winning bid from the team's purse. Unsold and Skip mark the player as not sold in this four-round auction. Every player is called only in their assigned list round.</div>
+          </section>
+          <section class="panel panel-pad">
+            <div class="section-head"><div><h3>Player auction board</h3><p>All players and their latest auction status.</p></div><span class="tag" id="poolTag">PLAYER POOL</span></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Player</th><th>Role / Country</th><th>Round</th><th>Base</th><th>Status</th><th>Sold to</th></tr></thead><tbody id="playerAuctionTable"></tbody></table></div>
+          </section>
+        </div>
+        <aside class="side-stack">
+          <section class="panel side-panel"><div class="section-head"><h3>Team purse & squads</h3><span class="tag" id="teamsTag">TEAMS</span></div><div class="team-cards" id="teamCards"></div></section>
+          <section class="panel side-panel"><div class="section-head"><h3>Bid history</h3><span class="tag">LIVE FEED</span></div><div class="history-list" id="historyList"><div class="tiny">Bids and auction results will appear here.</div></div></section>
+          <section class="panel side-panel"><div class="section-head"><h3>Room members</h3><span class="tag">PLAYERS</span></div><div class="participant-list" id="memberList"><span class="tiny">Local auction</span></div></section>
+        </aside>
+      </div>
+    </main>
+    <div class="footer">IPL Auction Arena · 4 Rounds · Custom cricket auction game · Demo player data is editable and unofficial</div>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const defaultTeams = [
+      ['Chennai Super Kings','CSK','#f5c642'],['Mumbai Indians','MI','#249bd5'],['Royal Challengers Bengaluru','RCB','#e33342'],['Kolkata Knight Riders','KKR','#8f62c8'],['Sunrisers Hyderabad','SRH','#f17b35'],['Rajasthan Royals','RR','#e85a9b'],['Delhi Capitals','DC','#3989dc'],['Punjab Kings','PBKS','#db4050'],['Gujarat Titans','GT','#69a8bc'],['Lucknow Super Giants','LSG','#35ac9c']
+    ];
+    const ROUND_CONFIG = [
+      {number:1,list:'A',basePrice:2,label:'A LIST'},
+      {number:2,list:'B',basePrice:1,label:'B LIST'},
+      {number:3,list:'C',basePrice:0.5,label:'C LIST'},
+      {number:4,list:'D',basePrice:0.3,label:'D LIST'}
+    ];
+    function roundInfo(round){ return ROUND_CONFIG.find(r=>r.number===Number(round)) || ROUND_CONFIG[0]; }
+    function roundTitle(round){ const r=roundInfo(round); return `ROUND ${r.number} · ${r.label}`; }
+    const demoPlayers = [["Virat Kohli","Player","Indian",2.0,1],["Rohit Sharma","Player","Indian",2.0,1],["MS Dhoni","Player","Indian",2.0,1],["Suresh Raina","Player","Indian",2.0,1],["Shikhar Dhawan","Player","Indian",2.0,1],["KL Rahul","Player","Indian",2.0,1],["Hardik Pandya","Player","Indian",2.0,1],["Ravindra Jadeja","Player","Indian",2.0,1],["Jasprit Bumrah","Player","Indian",2.0,1],["Suryakumar Yadav","Player","Indian",2.0,1],["Rishabh Pant","Player","Indian",2.0,1],["Shubman Gill","Player","Indian",2.0,1],["Yashasvi Jaiswal","Player","Indian",2.0,1],["Sanju Samson","Player","Indian",2.0,1],["Shreyas Iyer","Player","Indian",2.0,1],["Ruturaj Gaikwad","Player","Indian",2.0,1],["Rinku Singh","Player","Indian",2.0,1],["Yuzvendra Chahal","Player","Indian",2.0,1],["Bhuvneshwar Kumar","Player","Indian",2.0,1],["Mohammed Shami","Player","Indian",2.0,1],["Ravichandran Ashwin","Player","Indian",2.0,1],["Axar Patel","Player","Indian",2.0,1],["Kuldeep Yadav","Player","Indian",2.0,1],["Ishan Kishan","Player","Indian",2.0,1],["Dinesh Karthik","Player","Indian",2.0,1],["Robin Uthappa","Player","Indian",2.0,1],["Gautam Gambhir","Player","Indian",2.0,1],["Yusuf Pathan","Player","Indian",2.0,1],["Irfan Pathan","Player","Indian",2.0,1],["Harbhajan Singh","Player","Indian",2.0,1],["Piyush Chawla","Player","Indian",2.0,1],["Manish Pandey","Player","Indian",2.0,1],["Ajinkya Rahane","Player","Indian",2.0,1],["Shivam Dube","Player","Indian",2.0,1],["Abhishek Sharma","Player","Indian",2.0,1],["Tilak Varma","Player","Indian",2.0,1],["Nitish Kumar Reddy","Player","Indian",2.0,1],["Vaibhav Sooryavanshi","Player","Indian",2.0,1],["Umesh Yadav","Player","Indian",2.0,1],["Zaheer Khan","Player","Indian",2.0,1],["Virender Sehwag","Player","Indian",2.0,1],["Yuvraj Singh","Player","Indian",2.0,1],["Ambati Rayudu","Player","Indian",2.0,1],["Sandeep Sharma","Player","Indian",2.0,1],["Mohit Sharma","Player","Indian",2.0,1],["Prithvi Shaw","Player","Indian",2.0,1],["Deepak Chahar","Player","Indian",2.0,1],["Shreyas Gopal","Player","Indian",2.0,1],["Harshal Patel","Player","Indian",2.0,1],["AB de Villiers","Player","Overseas",2.0,1],["Chris Gayle","Player","Overseas",2.0,1],["David Warner","Player","Overseas",2.0,1],["Kane Williamson","Player","Overseas",2.0,1],["Jos Buttler","Player","Overseas",2.0,1],["Faf du Plessis","Player","Overseas",2.0,1],["Glenn Maxwell","Player","Overseas",2.0,1],["Andre Russell","Player","Overseas",2.0,1],["Sunil Narine","Player","Overseas",2.0,1],["Dwayne Bravo","Player","Overseas",2.0,1],["Kieron Pollard","Player","Overseas",2.0,1],["Shane Watson","Player","Overseas",2.0,1],["Lasith Malinga","Player","Overseas",2.0,1],["Rashid Khan","Player","Overseas",2.0,1],["Trent Boult","Player","Overseas",2.0,1],["Jofra Archer","Player","Overseas",2.0,1],["Ben Stokes","Player","Overseas",2.0,1],["Mitchell Starc","Player","Overseas",2.0,1],["Pat Cummins","Player","Overseas",2.0,1],["David Miller","Player","Overseas",2.0,1],["Quinton de Kock","Player","Overseas",2.0,1],["Murali Vijay","Player","Indian",1.0,2],["Wriddhiman Saha","Player","Indian",1.0,2],["Parthiv Patel","Player","Indian",1.0,2],["Rahul Dravid","Player","Indian",1.0,2],["Anil Kumble","Player","Indian",1.0,2],["Munaf Patel","Player","Indian",1.0,2],["RP Singh","Player","Indian",1.0,2],["Sreesanth","Player","Indian",1.0,2],["Ishant Sharma","Player","Indian",1.0,2],["Praveen Kumar","Player","Indian",1.0,2],["Dhawal Kulkarni","Player","Indian",1.0,2],["Ishwar Pandey","Player","Indian",1.0,2],["Rajat Bhatia","Player","Indian",1.0,2],["Vijay Shankar","Player","Indian",1.0,2],["Krunal Pandya","Player","Indian",1.0,2],["Washington Sundar","Player","Indian",1.0,2],["Shardul Thakur","Player","Indian",1.0,2],["Deepak Hooda","Player","Indian",1.0,2],["Kedar Jadhav","Player","Indian",1.0,2],["Rahul Tripathi","Player","Indian",1.0,2],["Mayank Agarwal","Player","Indian",1.0,2],["Shahbaz Ahmed","Player","Indian",1.0,2],["Varun Chakravarthy","Player","Indian",1.0,2],["T Natarajan","Player","Indian",1.0,2],["Amit Mishra","Player","Indian",1.0,2],["Rahul Sharma","Player","Indian",1.0,2],["Amit Singh","Player","Indian",1.0,2],["Ashish Nehra","Player","Indian",1.0,2],["Rishi Dhawan","Player","Indian",1.0,2],["Jaydev Unadkat","Player","Indian",1.0,2],["Barinder Sran","Player","Indian",1.0,2],["Karn Sharma","Player","Indian",1.0,2],["Ankit Rajpoot","Player","Indian",1.0,2],["Siddharth Kaul","Player","Indian",1.0,2],["Basil Thampi","Player","Indian",1.0,2],["Saurabh Tiwary","Player","Indian",1.0,2],["Rajat Patidar","Player","Indian",1.0,2],["Jitesh Sharma","Player","Indian",1.0,2],["Abhinav Manohar","Player","Indian",1.0,2],["Rahul Chahar","Player","Indian",1.0,2],["Mayank Markande","Player","Indian",1.0,2],["Avesh Khan","Player","Indian",1.0,2],["Mohammed Siraj","Player","Indian",1.0,2],["Arshdeep Singh","Player","Indian",1.0,2],["Harpreet Brar","Player","Indian",1.0,2],["Devdutt Padikkal","Player","Indian",1.0,2],["Manoj Tiwary","Player","Indian",1.0,2],["Naman Ojha","Player","Indian",1.0,2],["S Badrinath","Player","Indian",1.0,2],["Mahela Jayawardene","Player","Overseas",1.0,2],["Kumar Sangakkara","Player","Overseas",1.0,2],["Adam Gilchrist","Player","Overseas",1.0,2],["Matthew Hayden","Player","Overseas",1.0,2],["Kevin Pietersen","Player","Overseas",1.0,2],["Eoin Morgan","Player","Overseas",1.0,2],["Brendon McCullum","Player","Overseas",1.0,2],["Ross Taylor","Player","Overseas",1.0,2],["Shaun Marsh","Player","Overseas",1.0,2],["Aaron Finch","Player","Overseas",1.0,2],["Michael Hussey","Player","Overseas",1.0,2],["Brad Hodge","Player","Overseas",1.0,2],["Jesse Ryder","Player","Overseas",1.0,2],["JP Duminy","Player","Overseas",1.0,2],["Tillakaratne Dilshan","Player","Overseas",1.0,2],["Morne Morkel","Player","Overseas",1.0,2],["Dale Steyn","Player","Overseas",1.0,2],["Imran Tahir","Player","Overseas",1.0,2],["Muttiah Muralitharan","Player","Overseas",1.0,2],["Shakib Al Hasan","Player","Overseas",1.0,2],["Mohammad Nabi","Player","Overseas",1.0,2],["Vaibhav Suryavanshi","Player","Indian",0.5,3],["Ayush Mhatre","Player","Indian",0.5,3],["Priyansh Arya","Player","Indian",0.5,3],["Angkrish Raghuvanshi","Player","Indian",0.5,3],["Sameer Rizvi","Player","Indian",0.5,3],["Abhishek Porel","Player","Indian",0.5,3],["Ashutosh Sharma","Player","Indian",0.5,3],["Nehal Wadhera","Player","Indian",0.5,3],["Naman Dhir","Player","Indian",0.5,3],["Ramandeep Singh","Player","Indian",0.5,3],["Anuj Rawat","Player","Indian",0.5,3],["Kumar Kushagra","Player","Indian",0.5,3],["Swastik Chikara","Player","Indian",0.5,3],["Shaik Rasheed","Player","Indian",0.5,3],["Musheer Khan","Player","Indian",0.5,3],["Arshin Kulkarni","Player","Indian",0.5,3],["Nishant Sindhu","Player","Indian",0.5,3],["Rajvardhan Hangargekar","Player","Indian",0.5,3],["Vicky Ostwal","Player","Indian",0.5,3],["Manav Suthar","Player","Indian",0.5,3],["Suyash Sharma","Player","Indian",0.5,3],["Shashank Singh","Player","Indian",0.5,3],["Prabhsimran Singh","Player","Indian",0.5,3],["Harnoor Singh","Player","Indian",0.5,3],["Yash Dhull","Player","Indian",0.5,3],["Abdul Samad","Player","Indian",0.5,3],["Abhinav Manohar","Player","Indian",0.5,3],["Riyan Parag","Player","Indian",0.5,3],["Dhruv Jurel","Player","Indian",0.5,3],["Jitesh Sharma","Player","Indian",0.5,3],["R Sai Kishore","Player","Indian",0.5,3],["Rasikh Dar","Player","Indian",0.5,3],["Akash Madhwal","Player","Indian",0.5,3],["Mayank Yadav","Player","Indian",0.5,3],["Umran Malik","Player","Indian",0.5,3],["Mohsin Khan","Player","Indian",0.5,3],["Yash Thakur","Player","Indian",0.5,3],["Vyshak Vijaykumar","Player","Indian",0.5,3],["Vaibhav Arora","Player","Indian",0.5,3],["Harshit Rana","Player","Indian",0.5,3],["Sushant Mishra","Player","Indian",0.5,3],["Kartik Tyagi","Player","Indian",0.5,3],["Chetan Sakariya","Player","Indian",0.5,3],["Shivam Mavi","Player","Indian",0.5,3],["Kartik Sharma","Player","Indian",0.5,3],["Vipraj Nigam","Player","Indian",0.5,3],["Digvesh Rathi","Player","Indian",0.5,3],["Priyanshu Arya","Player","Indian",0.5,3],["Sakib Hussain","Player","Indian",0.5,3],["Dewald Brevis","Player","Overseas",0.5,3],["Kwena Maphaka","Player","Overseas",0.5,3],["Jake Fraser-McGurk","Player","Overseas",0.5,3],["Ryan Rickelton","Player","Overseas",0.5,3],["Tristan Stubbs","Player","Overseas",0.5,3],["Gerald Coetzee","Player","Overseas",0.5,3],["Marco Jansen","Player","Overseas",0.5,3],["Donovan Ferreira","Player","Overseas",0.5,3],["Lhuan-dre Pretorius","Player","Overseas",0.5,3],["Noor Ahmad","Player","Overseas",0.5,3],["Allah Ghazanfar","Player","Overseas",0.5,3],["Mujeeb Ur Rahman","Player","Overseas",0.5,3],["Rahmanullah Gurbaz","Player","Overseas",0.5,3],["Fazalhaq Farooqi","Player","Overseas",0.5,3],["Azmatullah Omarzai","Player","Overseas",0.5,3],["Cooper Connolly","Player","Overseas",0.5,3],["Jake Weatherald","Player","Overseas",0.5,3],["Will Jacks","Player","Overseas",0.5,3],["Jacob Bethell","Player","Overseas",0.5,3],["Tom Banton","Player","Overseas",0.5,3],["Finn Allen","Player","Overseas",0.5,3],["Cheteshwar Pujara","Batter","Indian",0.3,4],["Wasim Jaffer","Batter","Indian",0.3,4],["Subramaniam Badrinath","Batter","Indian",0.3,4],["Vijay Zol","Batter","Indian",0.3,4],["Unmukt Chand","Batter","Indian",0.3,4],["Ravikant Shukla","Batter","Indian",0.3,4],["Abhishek Jhunjhunwala","Batter","Indian",0.3,4],["Mandeep Singh","Batter","Indian",0.3,4],["Anirudha Srikkanth","Batter","Indian",0.3,4],["Eklavya Dwivedi","Batter","Indian",0.3,4],["Shreevats Goswami","Batter","Indian",0.3,4],["Ishank Jaggi","Batter","Indian",0.3,4],["Dinesh Mongia","Batter","Indian",0.3,4],["Manvinder Bisla","Batter","Indian",0.3,4],["Swapnil Asnodkar","Batter","Indian",0.3,4],["Yogesh Nagar","Batter","Indian",0.3,4],["Nikhil Naik","Batter","Indian",0.3,4],["Pragyan Ojha","Bowler","Indian",0.3,4],["Ashok Dinda","Bowler","Indian",0.3,4],["L Balaji","Bowler","Indian",0.3,4],["Sudeep Tyagi","Bowler","Indian",0.3,4],["Manpreet Gony","Bowler","Indian",0.3,4],["Pradeep Sangwan","Bowler","Indian",0.3,4],["Abhimanyu Mithun","Bowler","Indian",0.3,4],["Pravin Tambe","Bowler","Indian",0.3,4],["Shadab Jakati","Bowler","Indian",0.3,4],["Aavishkar Salvi","Bowler","Indian",0.3,4],["Siddharth Trivedi","Bowler","Indian",0.3,4],["TP Sudhindra","Bowler","Indian",0.3,4],["Ajit Chandila","Bowler","Indian",0.3,4],["Sarabjit Ladda","Bowler","Indian",0.3,4],["Iqbal Abdulla","Bowler","Indian",0.3,4],["Amit Paunikar","Bowler","Indian",0.3,4],["Abhishek Nayar","All-rounder","Indian",0.3,4],["Pawan Negi","All-rounder","Indian",0.3,4],["Stuart Binny","All-rounder","Indian",0.3,4],["Joginder Sharma","All-rounder","Indian",0.3,4],["Ramesh Powar","All-rounder","Indian",0.3,4],["Ashish Reddy","All-rounder","Indian",0.3,4],["Sanjay Bangar","All-rounder","Indian",0.3,4],["Laxmi Ratan Shukla","All-rounder","Indian",0.3,4],["Rahul Tewatia","All-rounder","Indian",0.3,4],["Bipul Sharma","All-rounder","Indian",0.3,4],["Rajesh Bishnoi","All-rounder","Indian",0.3,4],["Yogesh Takawale","All-rounder","Indian",0.3,4],["Shalabh Srivastava","All-rounder","Indian",0.3,4],["R Sathish","All-rounder","Indian",0.3,4],["Gurkeerat Singh Mann","All-rounder","Indian",0.3,4],["Amit Verma","All-rounder","Indian",0.3,4],["Herschelle Gibbs","Batter","Overseas",0.3,4],["Graeme Smith","Batter","Overseas",0.3,4],["Ricky Ponting","Batter","Overseas",0.3,4],["Michael Clarke","Batter","Overseas",0.3,4],["Cameron White","Batter","Overseas",0.3,4],["Brad Haddin","Batter","Overseas",0.3,4],["Luke Wright","Batter","Overseas",0.3,4],["Nicky Boje","Bowler","Overseas",0.3,4],["Charl Langeveldt","Bowler","Overseas",0.3,4],["Sohail Tanvir","Bowler","Overseas",0.3,4],["Dilhara Fernando","Bowler","Overseas",0.3,4],["Nathan Bracken","Bowler","Overseas",0.3,4],["Dirk Nannes","Bowler","Overseas",0.3,4],["Jacques Kallis","All-rounder","Overseas",0.3,4],["Andrew Symonds","All-rounder","Overseas",0.3,4],["James Hopes","All-rounder","Overseas",0.3,4],["Azhar Mahmood","All-rounder","Overseas",0.3,4],["Abdul Razzaq","All-rounder","Overseas",0.3,4],["Johan Botha","All-rounder","Overseas",0.3,4],["Roelof van der Merwe","All-rounder","Overseas",0.3,4],["Shahid Afridi","All-rounder","Overseas",0.3,4]];
+    const palette = ['#f5c642','#249bd5','#e33342','#8f62c8','#f17b35','#e85a9b','#3989dc','#db4050','#69a8bc','#35ac9c','#75a5e8','#b68b55','#8aaf64','#9d6caa','#dc855d','#58a9a0'];
+    let teams = [], players = [], mode = 'local', game = null, socket = null, roomCode = '', isHost = false, myTeamId = null, toastTimer = null, lookupDone = false;
+
+    function uid(prefix='id'){ return prefix+'-'+Math.random().toString(36).slice(2,9); }
+    function money(v){ return '₹'+Number(v || 0).toFixed(2).replace(/\.00$/,'')+' Cr'; }
+    function escapeHtml(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function toast(msg){ const el=$('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),3000); }
+    function makeTeams(){ return defaultTeams.map((t,i)=>({id:'team-'+i,name:t[0],short:t[1],color:t[2]})); }
+    function makePlayers(){ return demoPlayers.map((p,i)=>({id:'player-'+i,name:p[0],role:p[1],country:p[2],basePrice:p[3],round:p[4]})); }
+    // Shuffle players independently inside each round; never mix players across rounds.
+    function shufflePlayersWithinRounds(list){
+      const result=[];
+      for(let round=1;round<=4;round++){
+        const group=list.filter(p=>(Number(p.round)||1)===round).slice();
+        for(let i=group.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[group[i],group[j]]=[group[j],group[i]];}
+        result.push(...group);
+      }
+      return result;
+    }
+    function currentPlayer(){ return game?.players.find(p=>p.id===game.currentPlayerId) || null; }
+    function teamById(id){ return game?.teams.find(t=>t.id===id) || null; }
+    function isOverseas(p){ return !['India','Indian'].includes(p.country); }
+    function activeCounts(){ const statuses = game.players.reduce((a,p)=>(a[p.status]=(a[p.status]||0)+1,a),{}); return statuses; }
+
+    function initSetup(){ teams=makeTeams(); players=makePlayers(); renderTeamEditor(); renderSetupPlayers(); updateCount(); }
+    function renderTeamEditor(){
+      $('teamsEditor').innerHTML = teams.map((t,i)=>`<div class="team-edit"><span class="team-color" style="background:${t.color}"></span><input aria-label="Team name" data-team-name="${t.id}" value="${escapeHtml(t.name)}"><input class="short" aria-label="Team short name" maxlength="6" data-team-short="${t.id}" value="${escapeHtml(t.short)}">${teams.length>2?`<button class="team-remove" data-remove-team="${t.id}" aria-label="Remove team">×</button>`:''}</div>`).join('');
+      $('teamCountLabel').textContent = `${teams.length} customisable teams`;
+      $('teamsEditor').querySelectorAll('[data-team-name]').forEach(el=>el.addEventListener('change',()=>{const t=teams.find(x=>x.id===el.dataset.teamName);if(t)t.name=el.value.trim()||t.name;}));
+      $('teamsEditor').querySelectorAll('[data-team-short]').forEach(el=>el.addEventListener('change',()=>{const t=teams.find(x=>x.id===el.dataset.teamShort);if(t)t.short=el.value.trim().toUpperCase().slice(0,6)||t.short;}));
+      $('teamsEditor').querySelectorAll('[data-remove-team]').forEach(el=>el.addEventListener('click',()=>{if(teams.length<=2)return toast('At least 2 teams are required.');teams=teams.filter(t=>t.id!==el.dataset.removeTeam);renderTeamEditor();}));
+    }
+    function renderSetupPlayers(){
+      $('setupPlayerList').innerHTML = players.map(p=>{const r=roundInfo(p.round||1);return `<div class="player-row"><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.role)} · ${escapeHtml(p.country)} · ${r.label}</span><span>${money(p.basePrice)}</span><button class="remove-player" data-remove-player="${p.id}" aria-label="Remove ${escapeHtml(p.name)}">×</button></div>`;}).join('') || '<div class="tiny">No players in the pool. Add at least one player to start.</div>';
+      $('setupPlayerList').querySelectorAll('[data-remove-player]').forEach(el=>el.addEventListener('click',()=>{players=players.filter(p=>p.id!==el.dataset.removePlayer);renderSetupPlayers();updateCount();}));
+      $('roundSummaryGrid').innerHTML=ROUND_CONFIG.map(r=>{const count=players.filter(p=>(p.round||1)===r.number).length;const price=r.basePrice>=1?`₹${r.basePrice} Cr`:`₹${Math.round(r.basePrice*100)} Lakh`;return `<div class="round-summary-card"><strong>ROUND ${r.number} · LIST ${r.list}</strong><b>${price}</b><span>${count} players</span><span style="text-align:right">${count===70?'Complete list':'Custom pool'}</span></div>`;}).join('');
+      updateCount();
+    }
+    function updateCount(){ $('playerCount').textContent=players.length; }
+    function setMode(next){ mode=next; $('localModeCard').classList.toggle('active',mode==='local'); $('onlineModeCard').classList.toggle('active',mode==='online'); $('aiModeCard').classList.toggle('active',mode==='ai'); $('onlineFields').classList.toggle('hidden',mode!=='online'); $('aiFields').classList.toggle('hidden',mode!=='ai'); $('startLocalBox').classList.toggle('hidden',mode==='online'); $('startOnlineBox').classList.toggle('hidden',mode!=='online'); $('topMode').textContent=mode==='local'?'SINGLE DEVICE':mode==='ai'?'PLAYER VS AI':'ONLINE MULTIPLAYER'; if(mode==='ai')$('humanTeam').innerHTML=teams.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join(''); }
+    function setupSettings(){ return {startingPurse:Number($('startingPurse').value),increment:Number($('increment').value),squadLimit:Number($('squadLimit').value),overseasLimit:Number($('overseasLimit').value)}; }
+    function validateSetup(){
+      if(teams.length<2||teams.length>16){toast('Add between 2 and 16 teams.');return false;}
+      if(players.length<1){toast('Add at least one player.');return false;}
+      const s=setupSettings();
+      if(!Number.isFinite(s.startingPurse)||s.startingPurse<=0||!Number.isFinite(s.squadLimit)||s.squadLimit<1||!Number.isFinite(s.overseasLimit)||s.overseasLimit<0){toast('Please check the auction settings.');return false;}
+      if(teams.some(t=>!t.name.trim())){toast('Every team needs a name.');return false;}
+      return true;
+    }
+    function createLocalGame(){
+      if(!validateSetup())return;
+      const s=setupSettings();
+      game={settings:s,teams:teams.map(t=>({...t,purse:s.startingPurse,squad:[]})),players:shufflePlayersWithinRounds(players).map(p=>({...p,status:'available',soldTo:null,soldPrice:null})),currentPlayerId:null,currentBid:0,leadingTeamId:null,bidCount:0,history:[],participants:[],round:1,status:'live'};
+      isHost=true;myTeamId=mode==='ai'?$('humanTeam').value:null;roomCode='';showAuction();toast(mode==='ai'?'AI opponents are ready. Call the first player!':'Auction is ready. Call your first player!');
+    }
+    function showAuction(){ $('setupScreen').classList.add('hidden');$('hero').classList.add('hidden');$('auctionScreen').classList.remove('hidden');$('roomBanner').classList.toggle('hidden',mode!=='online');$('connectionLabel').textContent=mode==='online'?'ONLINE ROOM':'LOCAL AUCTION';$('localBidControls').classList.toggle('hidden',!['local','ai'].includes(mode));$('onlineBidControls').classList.toggle('hidden',mode!=='online');$('hostActions').classList.toggle('hidden',mode==='online'&&!isHost);$('memberList').innerHTML=mode==='online'?'':'<span class="tiny">Single-device auction</span>';renderAuction(); }
+    function showSetup(){ $('auctionScreen').classList.add('hidden');$('setupScreen').classList.remove('hidden');$('hero').classList.remove('hidden');$('connectionLabel').textContent='READY TO PLAY'; }
+    function renderAuction(){
+      if(!game)return;
+      const p=currentPlayer();
+      const leader=teamById(game.leadingTeamId);
+      $('roundTag').textContent=roundTitle(game.round);
+      const counts=activeCounts();
+      $('auctionCounters').innerHTML=`<span class="status-count">Available <b>${counts.available||0}</b></span><span class="status-count">Sold <b>${counts.sold||0}</b></span><span class="status-count">Unsold <b>${counts.unsold||0}</b></span><span class="status-count">Skipped <b>${counts.skipped||0}</b></span><span class="status-count">Total <b>${game.players.length}</b></span>`;
+      $('roundProgress').innerHTML=ROUND_CONFIG.map(r=>{const group=game.players.filter(x=>(x.round||1)===r.number);const processed=group.filter(x=>['sold','unsold','skipped'].includes(x.status)).length;const active=game.round===r.number&&game.status!=='complete';const done=processed===group.length&&group.length>0;const price=r.basePrice>=1?`₹${r.basePrice} Cr`:`₹${Math.round(r.basePrice*100)} Lakh`;return `<div class="round-step ${active?'active':''} ${done?'done':''}"><small>ROUND ${r.number}</small><strong>LIST ${r.list}</strong><span>${price} base · ${group.length} players</span><b>${processed}/${group.length} processed ${done?'✓':''}</b></div>`;}).join('');
+      if(!p){ const title=game.status==='complete'?'Auction Complete!':'Ready for the next player?';const message=game.status==='complete'?'All players from Lists A, B, C and D have been processed. The auction ends after Round 4—there is no fifth round.':'Call the next player. The auction will move automatically from all A-list players to B, then C, then D.'; $('playerStage').innerHTML=`<div class="empty-stage"><div class="empty-ball">🏏</div><h2>${title}</h2><p>${message}</p></div>`; }
+      else {
+        const roundPlayers=game.players.filter(x=>(x.round||1)===(p.round||1));
+        const roundPlayerNumber=roundPlayers.findIndex(x=>x.id===p.id)+1;
+        const r=roundInfo(p.round||1);
+        $('playerStage').innerHTML=`<div class="stage-kicker">NOW UP FOR AUCTION · ROUND ${r.number} / LIST ${r.list} · PLAYER ${roundPlayerNumber} OF ${roundPlayers.length}</div><div class="player-name">${escapeHtml(p.name)}</div><div class="player-meta"><span class="chip">${escapeHtml(p.role)}</span><span class="chip">${escapeHtml(p.country)}</span><span class="chip">${isOverseas(p)?'OVERSEAS':'INDIAN'}</span><span class="chip">ROUND ${r.number} · LIST ${r.list}</span></div><div class="price-board"><div class="price-box"><span>Base price</span><strong>${money(p.basePrice)}</strong></div><div class="price-box"><span>Current bid</span><strong>${money(game.currentBid)}</strong></div></div><div class="leader-box"><span class="leader-swatch" style="background:${leader?.color||'var(--gold)'}"></span><div><span>Highest bidder</span><strong>${leader?escapeHtml(leader.name):'No bids yet'}</strong></div><div style="margin-left:auto;text-align:right"><span>Total bids</span><strong>${game.bidCount}</strong></div></div>`;
+      }
+      $('localBidTeam').innerHTML=game.teams.map(t=>`<option value="${t.id}">${escapeHtml(t.name)} · ${money(t.purse)} left</option>`).join('');
+      const localReady=['local','ai'].includes(mode)&&!!p;
+      $('placeLocalBidBtn').disabled=!localReady;
+      $('nextPlayerBtn').disabled=!!p||game.status==='complete'||!game.players.some(x=>x.status==='available');
+      $('soldBtn').disabled=!p||!leader;
+      $('unsoldBtn').disabled=!p;
+      $('skipBtn').disabled=!p;
+      if(mode==='local'||mode==='ai'){
+        $('bidConsoleHelp').textContent=mode==='ai'?(p?'Your team is '+(teamById(myTeamId)?.name||'')+'. AI teams may bid automatically.':'Call a player; AI teams will compete with you.'):(p?'Select a team to place the next bid.':'Call a player to start bidding.'); if(mode==='ai'){$('localBidTeam').value=myTeamId;$('localBidTeam').disabled=true;}else $('localBidTeam').disabled=false;
+      }else{
+        const myTeam=teamById(myTeamId);
+        $('onlineSeatNotice').textContent=myTeam?`You are bidding for ${myTeam.name}.`:(isHost?'You are the auctioneer. Team owners join with the room code.':'You are not assigned to a team seat.');
+        $('placeOnlineBidBtn').disabled=!p||!myTeam||game.leadingTeamId===myTeamId;
+        $('bidConsoleHelp').textContent=isHost?'You control the auction. Team owners place bids from their own devices.':'Bid from your assigned team seat.';
+        $('hostActions').classList.toggle('hidden',!isHost);
+      }
+      $('teamCards').innerHTML=game.teams.map(t=>`<div class="team-card"><div class="team-bar" style="background:${t.color}"></div><div><strong>${escapeHtml(t.name)}</strong><small>${t.squad.length}/${game.settings.squadLimit} players · ${t.squad.filter(x=>isOverseas(x)).length}/${game.settings.overseasLimit} overseas</small><div class="squad-list">${t.squad.slice(0,12).map(x=>`<span class="player-mini">${escapeHtml(x.name)}</span>`).join('')}${t.squad.length>12?`<span class="player-mini">+${t.squad.length-12} more</span>`:''}</div></div><div class="team-metrics"><b>${money(t.purse)}</b><small>remaining</small></div></div>`).join('');
+      $('historyList').innerHTML=game.history.length?game.history.slice(0,18).map(h=>{const t=teamById(h.teamId);const col=t?.color||(h.action==='UNSOLD'?'var(--red)':h.action==='SKIP'?'#7790a9':'var(--gold)');return `<div class="history-item"><i class="history-mark" style="background:${col}"></i><div><strong>${escapeHtml(h.player)} · ${escapeHtml(h.action)}</strong><span>${escapeHtml(h.teamName||'')}</span></div><b>${h.amount?money(h.amount):'—'}</b></div>`;}).join(''):'<div class="tiny">Bids and auction results will appear here.</div>';
+      $('playerAuctionTable').innerHTML=game.players.map(x=>{const t=teamById(x.soldTo);const badge=x.status==='sold'?'status-sold':x.status==='unsold'?'status-unsold':x.status==='skipped'?'status-skipped':'';const r=roundInfo(x.round||1);return `<tr><td><strong>${escapeHtml(x.name)}</strong></td><td>${escapeHtml(x.role)} · ${escapeHtml(x.country)}</td><td>R${r.number} · ${r.list}</td><td>${money(x.basePrice)}</td><td><span class="status ${badge}">${escapeHtml(x.status.toUpperCase())}</span></td><td>${t?escapeHtml(t.short):'—'}</td></tr>`;}).join('');
+      $('poolTag').textContent=game.players.length+' PLAYERS · 4 ROUNDS';$('teamsTag').textContent=game.teams.length+' TEAMS';
+      if(mode==='online'){
+        $('roomCodeDisplay').textContent=roomCode;
+        $('roomRoleLabel').textContent=isHost?'You are the auctioneer. Share this code with team owners.':'You are connected as a team owner.';
+        $('participantList').innerHTML=(game.participants||[]).map(x=>`<span class="participant-chip">${escapeHtml(x.name)}${x.isHost?' · HOST':x.teamId?' · '+escapeHtml(teamById(x.teamId)?.short||'TEAM'):''}</span>`).join('')||'<span class="tiny">Waiting for users...</span>';
+        $('memberList').innerHTML=(game.participants||[]).map(x=>`<span class="participant-chip">${escapeHtml(x.name)}${x.teamId?' · '+escapeHtml(teamById(x.teamId)?.short||''):''}${x.isHost?' · HOST':''}</span>`).join('')||'<span class="tiny">Waiting for users...</span>';
+      }
+    }
+    function canBid(team,player,amount){
+      if(!team)return 'Choose a valid team.';
+      if(team.squad.length>=game.settings.squadLimit)return `${team.name} has reached its squad limit.`;
+      if(isOverseas(player)&&team.squad.filter(p=>isOverseas(p)).length>=game.settings.overseasLimit)return `${team.name} has reached its overseas limit.`;
+      if(team.purse+0.000001<amount)return `${team.name} does not have enough purse.`;
+      return null;
+    }
+    function localBid(){
+      const p=currentPlayer();if(!p)return toast('Call a player first.');
+      const team=teamById(mode==='ai'?myTeamId:$('localBidTeam').value);if(game.leadingTeamId===team?.id)return toast('Another team must bid before this team can raise.');
+      const amount=game.bidCount===0?p.basePrice:+(game.currentBid+game.settings.increment).toFixed(2);
+      const problem=canBid(team,p,amount);if(problem)return toast(problem);
+      game.currentBid=amount;game.leadingTeamId=team.id;game.bidCount++;
+      game.history.unshift({player:p.name,teamId:team.id,teamName:team.name,amount,action:'BID',at:new Date().toISOString()});
+      renderAuction(); if(mode==='ai')setTimeout(aiBidTurn,700);
+    }
+    function aiBidTurn(){
+      if(mode!=='ai'||!currentPlayer()||game.status==='complete'||game.bidCount>=12)return;
+      const p=currentPlayer();
+      const amount=game.bidCount===0?p.basePrice:+(game.currentBid+game.settings.increment).toFixed(2);
+      const eligible=game.teams.filter(t=>t.id!==myTeamId&&t.id!==game.leadingTeamId&&!canBid(t,p,amount));
+      if(!eligible.length||Math.random()>0.48)return;
+      const team=eligible[Math.floor(Math.random()*eligible.length)];
+      game.currentBid=amount;game.leadingTeamId=team.id;game.bidCount++;
+      game.history.unshift({player:p.name,teamId:team.id,teamName:team.name,amount,action:'AI BID',at:new Date().toISOString()});
+      renderAuction();
+      setTimeout(aiBidTurn,650+Math.floor(Math.random()*500));
+    }
+    function localNext(){
+      if(currentPlayer())return toast('Close the current player before calling the next one.');
+      if(game.status==='complete')return toast('All four rounds are already complete.');
+      let p=game.players.find(x=>x.status==='available' && (x.round||1)===game.round);
+      while(!p && game.round<4){game.round++;p=game.players.find(x=>x.status==='available' && (x.round||1)===game.round);}
+      if(!p){game.round=4;game.status='complete';renderAuction();toast('Auction complete! All four rounds have finished.');return;}
+      p.status='current';game.currentPlayerId=p.id;game.currentBid=p.basePrice;game.leadingTeamId=null;game.bidCount=0;renderAuction();if(mode==='ai')setTimeout(aiBidTurn,900);
+    }
+    function localClose(action){
+      const p=currentPlayer();if(!p)return toast('There is no active player.');
+      if(action==='sold'){
+        const team=teamById(game.leadingTeamId);if(!team)return toast('No team has placed a bid yet.');
+        const problem=canBid(team,p,game.currentBid);if(problem)return toast(problem);
+        team.purse=+(team.purse-game.currentBid).toFixed(2);team.squad.push({...p,status:'sold',soldTo:team.id,soldPrice:game.currentBid});p.status='sold';p.soldTo=team.id;p.soldPrice=game.currentBid;
+        game.history.unshift({player:p.name,teamId:team.id,teamName:team.name,amount:game.currentBid,action:'SOLD',at:new Date().toISOString()});
+      }else{p.status=action==='unsold'?'unsold':'skipped';game.history.unshift({player:p.name,teamId:null,teamName:action==='unsold'?'UNSOLD':'SKIPPED',amount:0,action:action==='unsold'?'UNSOLD':'SKIP',at:new Date().toISOString()});}
+      game.currentPlayerId=null;game.currentBid=0;game.leadingTeamId=null;game.bidCount=0;
+      if(!game.players.some(x=>x.status==='available')){game.round=4;game.status='complete';}
+      renderAuction();
+    }
+    function connectSocket(){
+      if(socket?.connected)return socket;
+      if(typeof window.io!=='function')throw new Error('Multiplayer server is not running. Close this page, double-click START_GAME.bat, then open http://localhost:3000.');
+      socket=window.io();
+      socket.on('room-state',state=>{if(roomCode&&state){game=state;renderAuction();}});
+      socket.on('connect',()=>{$('connectionLabel').textContent='SERVER CONNECTED';});
+      socket.on('disconnect',()=>{$('connectionLabel').textContent='RECONNECTING';});
+      return socket;
+    }
+    function socketRequest(event,payload){
+      return new Promise((resolve,reject)=>{
+        const s=connectSocket();
+        s.emit(event,payload,result=>{if(result?.ok)resolve(result);else reject(new Error(result?.error||'Server could not complete the request.'));});
+      });
+    }
+    async function findRoom(){
+      try{
+        const code=$('roomCode').value.trim().toUpperCase();if(!code)return toast('Enter a room code first.');
+        const result=await socketRequest('lookup-room',{roomCode:code});
+        $('joinTeam').innerHTML=result.teams.map(t=>`<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        $('joinTeamField').classList.remove('hidden');lookupDone=true;toast('Room found! Choose your team, then press Join Room.');$('onlineActionBtn').textContent='Join Room →';
+      }catch(err){toast(err.message);}
+    }
+    async function createOrJoinOnline(){
+      try{
+        const name=$('displayName').value.trim()||'Auctioneer';const code=$('roomCode').value.trim().toUpperCase();
+        if(code){
+          if(!lookupDone){await findRoom();return;}
+          const result=await socketRequest('join-room',{roomCode:code,displayName:name,teamId:$('joinTeam').value});
+          roomCode=result.roomCode;game=result.state;isHost=false;myTeamId=result.teamId;mode='online';showAuction();toast('You joined the auction room.');
+        }else{
+          if(!validateSetup())return;
+          const result=await socketRequest('create-room',{displayName:name,settings:setupSettings(),teams,players});
+          roomCode=result.roomCode;game=result.state;isHost=true;myTeamId=null;mode='online';showAuction();toast('Online room created. Share the room code!');
+        }
+      }catch(err){toast(err.message);}
+    }
+    async function onlineAction(action){
+      try{await socketRequest('room-action',{roomCode,action});}catch(err){toast(err.message);}
+    }
+
+    $('localModeCard').addEventListener('click',()=>setMode('local'));
+    $('onlineModeCard').addEventListener('click',()=>setMode('online')); $('aiModeCard').addEventListener('click',()=>setMode('ai'));
+    $('localModeCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode('local');}});
+    $('onlineModeCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode('online');}}); $('aiModeCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setMode('ai');}});
+    $('resetTeamsBtn').addEventListener('click',()=>{teams=makeTeams();renderTeamEditor();});
+    $('addTeamBtn').addEventListener('click',()=>{if(teams.length>=16)return toast('Maximum 16 teams allowed.');const n=teams.length+1;teams.push({id:uid('team'),name:'Custom Team '+n,short:'T'+n,color:palette[teams.length%palette.length]});renderTeamEditor();});
+    $('addPlayerBtn').addEventListener('click',()=>{const name=$('newPlayerName').value.trim(),base=Number($('newPlayerPrice').value);if(!name)return toast('Enter a player name.');if(!Number.isFinite(base)||base<=0)return toast('Enter a valid base price.');players.push({id:uid('player'),name,role:$('newPlayerRole').value,country:$('newPlayerCountry').value.trim()||'India',basePrice:base,round:1});$('newPlayerName').value='';renderSetupPlayers();});
+    $('restorePlayersBtn').addEventListener('click',()=>{players=makePlayers();renderSetupPlayers();});
+    $('clearPlayersBtn').addEventListener('click',()=>{players=[];renderSetupPlayers();});
+    $('startLocalBtn').addEventListener('click',createLocalGame);
+    $('onlineActionBtn').addEventListener('click',createOrJoinOnline);
+    $('roomCode').addEventListener('input',()=>{lookupDone=false;$('joinTeamField').classList.add('hidden');$('onlineActionBtn').textContent=$('roomCode').value.trim()?'Find Room →':'Create Room →';});
+    $('placeLocalBidBtn').addEventListener('click',localBid);
+    $('placeOnlineBidBtn').addEventListener('click',()=>onlineAction('bid'));
+    $('nextPlayerBtn').addEventListener('click',()=>['local','ai'].includes(mode)?localNext():onlineAction('next-player'));
+    $('soldBtn').addEventListener('click',()=>['local','ai'].includes(mode)?localClose('sold'):onlineAction('mark-sold'));
+    $('unsoldBtn').addEventListener('click',()=>['local','ai'].includes(mode)?localClose('unsold'):onlineAction('mark-unsold'));
+    $('skipBtn').addEventListener('click',()=>['local','ai'].includes(mode)?localClose('skip'):onlineAction('skip-player'));
+    $('backToSetupBtn').addEventListener('click',()=>{if(mode==='online'){toast('Online room remains active on the server until everyone disconnects or the server restarts.');}showSetup();});
+    $('resetAuctionBtn').addEventListener('click',()=>{if(!confirm('Reset the auction and return all players to the available pool?'))return;if(mode==='online'){toast('For online games, create a new room to reset the auction.');return;}game.players.forEach(p=>{p.status='available';p.soldTo=null;p.soldPrice=null;});game.teams.forEach(t=>{t.purse=game.settings.startingPurse;t.squad=[];});game.currentPlayerId=null;game.currentBid=0;game.leadingTeamId=null;game.bidCount=0;game.history=[];game.round=1;game.status='live';renderAuction();toast('Auction reset.');});
+
+    initSetup();setMode('local');
+    if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js', { updateViaCache: 'none' }).then(reg=>reg.update()).catch(()=>{}));
+  })();
+  </script>
+</body>
+</html>

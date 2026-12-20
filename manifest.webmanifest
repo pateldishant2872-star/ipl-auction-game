@@ -1,0 +1,12 @@
+{
+  "name": "IPL Auction Arena V3",
+  "short_name": "IPL Auction",
+  "description": "Custom cricket auction game with local and online multiplayer modes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#061225",
+  "theme_color": "#07152b",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

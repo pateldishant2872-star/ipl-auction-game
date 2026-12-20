@@ -1,0 +1,21 @@
+IPL AUCTION ARENA – RENDER DEPLOYMENT
+
+1) GitHub par New repository banao: ipl-auction-arena
+2) Is folder ke ANDAR ki saari files upload karo. package.json, server.js, render.yaml, public folder aur data folder repository ke ROOT par hone chahiye.
+3) GitHub par Commit changes karo.
+4) Render Dashboard > New + > Blueprint (recommended) ya New Web Service kholo.
+5) GitHub repository connect karo.
+6) Agar Blueprint use kar rahe ho, render.yaml detect hoga. Apply karo.
+   Agar Web Service manually banao:
+   - Runtime: Node
+   - Build Command: npm install
+   - Start Command: npm start
+   - Health Check Path: /health
+   - Free plan
+7) Deploy complete hone ke baad Render URL kholo. /health par {"ok":true,...} aana chahiye.
+8) Game URL friends ko share karo. Host online multiplayer room create karega; friends same URL par room code se join karenge.
+
+IMPORTANT:
+- Ye Node.js + Socket.IO server hai; static-only hosting (GitHub Pages) kaafi nahi.
+- Free Render service idle hone par sleep ho sakti; pehli request ko wake hone mein time lag sakta hai.
+- In-memory auction rooms server restart/redeploy hone par reset hote hain. Room create karne ke baad host aur friends ek hi live server URL use karein.
