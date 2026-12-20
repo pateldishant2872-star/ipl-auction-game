@@ -11,7 +11,10 @@ const io = new Server(server, { cors: { origin: '*' } });
 const PORT = Number(process.env.PORT || 3000);
 const rooms = new Map();
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/manifest.webmanifest', (_req, res) => res.sendFile(path.join(__dirname, 'manifest.webmanifest')));
+app.get('/icon.svg', (_req, res) => res.sendFile(path.join(__dirname, 'icon.svg')));
+app.get('/service-worker.js', (_req, res) => res.sendFile(path.join(__dirname, 'service-worker.js')));
 app.get('/health', (_req, res) => res.json({ ok: true, service: 'ipl-auction-arena' }));
 
 function cleanText(value, max = 48) {
